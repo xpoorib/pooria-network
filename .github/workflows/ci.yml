@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, "arena/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.cc }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenSSL dev headers
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config cmake
+      - name: Build & test (linked OpenSSL)
+        run: make CC=${{ matrix.cc }} USE_OPENSSL=1 test
+      - name: Build & test (dlopen OpenSSL 3.x ABI)
+        run: |
+          make clean
+          make CC=${{ matrix.cc }} USE_OPENSSL=0 test
+      - name: Benchmarks smoke test
+        run: make CC=${{ matrix.cc }} bench
+      - name: CMake build check
+        run: cmake -B build-cmake && cmake --build build-cmake && ctest --test-dir build-cmake --output-on-failure
+
+  sanitize:
+    name: Linux ASan/UBSan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenSSL dev headers
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
+      - name: Run sanitizer suite
+        env:
+          ASAN_OPTIONS: detect_leaks=0
+        run: make sanitize
+
+  pooria-modules:
+    name: POORIA 0.1.0 modules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout & build pooria-language
+        run: |
+          git clone --depth 1 https://github.com/xpoorib/pooria-language.git /tmp/pooria-language
+          make -C /tmp/pooria-language por
+      - name: Run POORIA test suite & examples
+        run: make check-por POR=/tmp/pooria-language/por
+
+  macos:
+    name: macOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & test with Homebrew OpenSSL
+        run: |
+          brew install openssl@3 pkg-config || true
+          PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig" make USE_OPENSSL=1 test
