@@ -1,0 +1,10 @@
+{
+  "name": "pooria-network",
+  "version": "0.1.0",
+  "description": "Official networking framework for POORIA: TCP/UDP, IPv4/IPv6, DNS, HTTP/HTTPS, TLS, WebSockets, async event loop, connection pooling, streaming, file transfer, JSON/binary serialization, RPC, LAN discovery, multiplayer primitives, rate limiting, and diagnostics.",
+  "license": "MIT",
+  "main": "lib/NetCore.por",
+  "pooria": ">=0.1.0",
+  "repository": "https://github.com/xpoorib/pooria-network",
+  "dependencies": {}
+}

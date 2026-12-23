@@ -1,0 +1,23 @@
+# Build outputs
+build/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Test scratch & ephemeral certificates
+tests/tmp/
+*.pem
+*.key
+*.crt
+*.csr
+*.srl
+*.pbc
+
+# Editors / OS
+.DS_Store
+*.swp
+.vscode/
+.idea/
