@@ -1,13 +1,13 @@
 # POORIA 0.1.0 test suite verifying all library modules on the real `por` VM.
-use "../lib/NetCore.por".
-use "../lib/NetHTTP.por".
-use "../lib/NetRPC.por".
-use "../lib/NetDiscovery.por".
-use "../lib/NetGame.por".
-use "../lib/NetWeb.por".
-use "../lib/NetMobile.por".
-use "../lib/NetAI.por".
-use "../lib/NetRobotics.por".
+use "../lib/NetCore.pooria".
+use "../lib/NetHTTP.pooria".
+use "../lib/NetRPC.pooria".
+use "../lib/NetDiscovery.pooria".
+use "../lib/NetGame.pooria".
+use "../lib/NetWeb.pooria".
+use "../lib/NetMobile.pooria".
+use "../lib/NetAI.pooria".
+use "../lib/NetRobotics.pooria".
 use Binary.
 
 let checks as Int be 0.

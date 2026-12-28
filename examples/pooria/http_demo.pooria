@@ -1,5 +1,5 @@
 # POORIA 0.1.0 example: safe HTTP/HTTPS client wrapper.
-use "../../lib/NetHTTP.por".
+use "../../lib/NetHTTP.pooria".
 
 # Validates scheme allow-list and CRLF rejection locally (no network required).
 let bad as Map[Any, Any] be NetHTTP.request("GET", "file:///etc/passwd", {}, "", 5000).

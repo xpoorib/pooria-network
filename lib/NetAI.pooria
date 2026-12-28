@@ -2,8 +2,8 @@
 use Collections.
 use Conversion.
 use JSON.
-use "NetHTTP.por".
-use "NetRPC.por".
+use "NetHTTP.pooria".
+use "NetRPC.pooria".
 
 # Extract streamed text deltas from OpenAI-style SSE chunks.
 function extract_sse_tokens(raw_sse as Text) as List[Any]

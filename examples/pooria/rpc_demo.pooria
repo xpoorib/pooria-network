@@ -1,5 +1,5 @@
 # POORIA 0.1.0 example: JSON-RPC 2.0 request/response helpers.
-use "../../lib/NetRPC.por".
+use "../../lib/NetRPC.pooria".
 
 let req as Text be NetRPC.build_request(1, "math.add", {"a": 19, "b": 23}).
 print("RPC request: " + req).

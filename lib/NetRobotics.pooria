@@ -2,8 +2,8 @@
 use Binary.
 use JSON.
 use Time.
-use "NetCore.por".
-use "NetDiscovery.por".
+use "NetCore.pooria".
+use "NetDiscovery.pooria".
 
 # Encode a UTF-8 JSON telemetry packet inside a CRC-32-protected PNET v1 binary frame.
 function encode_telemetry(msg_type as Int, payload as Any) as List[Any]

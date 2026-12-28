@@ -1,12 +1,12 @@
 # POORIA 0.1.0 example: ecosystem integration modules (Web, Game, Mobile, AI, Robotics).
-use "../../lib/NetCore.por".
-use "../../lib/NetHTTP.por".
-use "../../lib/NetDiscovery.por".
-use "../../lib/NetGame.por".
-use "../../lib/NetWeb.por".
-use "../../lib/NetMobile.por".
-use "../../lib/NetAI.por".
-use "../../lib/NetRobotics.por".
+use "../../lib/NetCore.pooria".
+use "../../lib/NetHTTP.pooria".
+use "../../lib/NetDiscovery.pooria".
+use "../../lib/NetGame.pooria".
+use "../../lib/NetWeb.pooria".
+use "../../lib/NetMobile.pooria".
+use "../../lib/NetAI.pooria".
+use "../../lib/NetRobotics.pooria".
 
 print("POORIA Network v" + NetCore.version()).
 

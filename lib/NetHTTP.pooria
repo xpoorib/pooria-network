@@ -5,7 +5,7 @@ use Strings.
 use Collections.
 use Conversion.
 use Time.
-use "NetCore.por".
+use "NetCore.pooria".
 
 function request(method as Text, url as Text, headers as Map[Any, Any], body as Text, timeout_ms as Int) as Map[Any, Any]
   if not NetCore.is_allowed_scheme(url) then
