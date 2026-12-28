@@ -46,7 +46,7 @@ int main(int argc, char **argv) {
   pn_msg_server_cfg_t cfg;
   memset(&cfg, 0, sizeof(cfg));
   cfg.host = "127.0.0.1";
-  cfg.port = port;
+  cfg.pooriat = port;
   cfg.max_conns = 64;
   cfg.max_per_ip = 8;
   cfg.max_msg_bytes = 64 * 1024;

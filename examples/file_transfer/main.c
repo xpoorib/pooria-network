@@ -64,7 +64,7 @@ int main(void) {
   pthread_create(&th, NULL, recv_thread, &ctx);
 
   pn_sock_t cli = PN_INVALID_SOCK;
-  if (pn_tcp_connect("127.0.0.1", la.port, PN_FAMILY_IPV4, 5000, NULL, &cli, NULL, NULL, NULL, &err) != PN_OK) {
+  if (pn_tcp_connect("127.0.0.1", la.pooriat, PN_FAMILY_IPV4, 5000, NULL, &cli, NULL, NULL, NULL, &err) != PN_OK) {
     fprintf(stderr, "connect failed: %s\n", err.message);
     return 1;
   }

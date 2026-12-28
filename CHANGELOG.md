@@ -24,6 +24,6 @@ All notable changes to `pooria-network` are documented here.
   - Rate limiting (token bucket, sliding window) and global/per-IP resource guards.
   - Network diagnostics (probe timing, p50/p95/p99/jitter histogram, JSON report).
 - Standalone CLI `poorianet` (`version`, `capabilities`, `dns`, `probe`, `http-get`, `ws-send`, `sha256`).
-- Stock POORIA 0.1.0 modules (`lib/NetCore.por`, `NetHTTP.por`, `NetRPC.por`, `NetDiscovery.por`, `NetGame.por`, `NetWeb.por`, `NetMobile.por`, `NetAI.por`, `NetRobotics.por`).
-- Examples for HTTP client, chat server/client, local multiplayer, file transfer, and POORIA `.por` demos.
+- Stock POORIA 0.1.0 modules (`lib/NetCore.pooria`, `NetHTTP.pooria`, `NetRPC.pooria`, `NetDiscovery.pooria`, `NetGame.pooria`, `NetWeb.pooria`, `NetMobile.pooria`, `NetAI.pooria`, `NetRobotics.pooria`).
+- Examples for HTTP client, chat server/client, local multiplayer, file transfer, and POORIA `.pooria` demos.
 - Localhost integration tests (C + ephemeral OpenSSL CA + ASan/UBSan + real `por 0.1.0` suite), benchmarks, documentation, and GitHub Actions CI/Release workflows.

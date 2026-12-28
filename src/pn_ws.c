@@ -117,7 +117,7 @@ pn_status_t pn_ws_connect(const char *url, const pn_ws_opts_t *opts,
   uint64_t deadline = pn_deadline_after(timeout_ms);
 
   pn_sock_t sock = PN_INVALID_SOCK;
-  st = pn_tcp_connect(u.host, u.port, PN_FAMILY_ANY, pn_deadline_remaining_ms(deadline),
+  st = pn_tcp_connect(u.host, u.pooriat, PN_FAMILY_ANY, pn_deadline_remaining_ms(deadline),
                       opts->cancel, &sock, NULL, NULL, NULL, err);
   if (st != PN_OK) return st;
 
@@ -177,7 +177,7 @@ pn_status_t pn_ws_connect(const char *url, const pn_ws_opts_t *opts,
     "Sec-WebSocket-Key: %s\r\n"
     "Sec-WebSocket-Version: 13\r\n\r\n",
     u.path, u.query[0] ? "?" : "", u.query,
-    u.host, (unsigned)u.port, key_b64);
+    u.host, (unsigned)u.pooriat, key_b64);
   st = ws_send_raw(ws, req.data, req.len, pn_deadline_remaining_ms(deadline), err);
   pn_buf_free(&req);
   if (st != PN_OK) { pn_ws_close(ws); return st; }

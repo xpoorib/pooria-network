@@ -6,7 +6,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│ POORIA Ecosystem Modules (lib/*.por)                                    │
+│ POORIA Ecosystem Modules (lib/*.pooria)                                    │
 │  NetWeb  │  NetGame  │  NetMobile  │  NetAI  │  NetRobotics             │
 │  NetHTTP │  NetRPC   │  NetDiscovery         │  NetCore                 │
 ├─────────────────────────────────────────────────────────────────────────┤
@@ -36,8 +36,8 @@
 1. **`poll()` instead of `select()`**: Avoids POSIX `FD_SETSIZE` stack overflow hazards when handling descriptors >= 1024.
 2. **Dual OpenSSL 3.x binding**: Auto-detects `<openssl/ssl.h>` at build time. Links `-lssl -lcrypto` when dev headers are installed, and falls back to `dlopen("libssl.so.3")` / `libcrypto.so.3` when only runtime libraries exist. Both paths execute the real OpenSSL 3.x engine with zero custom crypto.
 3. **Wire compatibility between C and POORIA**:
-   - `PNET` v1 framing (`[4B 'P','N','E','T'][1B ver][1B type][2B flags][4B len][payload][4B crc32]`) matches byte-for-byte between `src/pn_binary.c` and `lib/NetCore.por`.
-   - `pooria-disc-v1` JSON beacon schema matches between `src/pn_discovery.c` and `lib/NetDiscovery.por`.
-   - JSON-RPC 2.0 envelopes match between `src/pn_rpc.c` and `lib/NetRPC.por`.
-4. **Honest runtime boundaries**: Because stock `pooria 0.1.0` is single-threaded and has no UDP/TLS natives or C FFI, `lib/*.por` exposes everything runnable on stock `por`, while native performance/TLS/UDP/async features are provided through `libpoorianet.a`, `libpoorianet.so`, and the `poorianet` CLI.
+   - `PNET` v1 framing (`[4B 'P','N','E','T'][1B ver][1B type][2B flags][4B len][payload][4B crc32]`) matches byte-for-byte between `src/pn_binary.c` and `lib/NetCore.pooria`.
+   - `pooria-disc-v1` JSON beacon schema matches between `src/pn_discovery.c` and `lib/NetDiscovery.pooria`.
+   - JSON-RPC 2.0 envelopes match between `src/pn_rpc.c` and `lib/NetRPC.pooria`.
+4. **Honest runtime boundaries**: Because stock `pooria 0.1.0` is single-threaded and has no UDP/TLS natives or C FFI, `lib/*.pooria` exposes everything runnable on stock `por`, while native performance/TLS/UDP/async features are provided through `libpoorianet.a`, `libpoorianet.so`, and the `poorianet` CLI.
 5. **Bounded memory & explicit errors**: Every buffer, header block, body, JSON document, RPC message, WebSocket frame, and file transfer enforces an explicit byte limit and returns a typed `pn_status_t` plus diagnostic message in `pn_error_t`.

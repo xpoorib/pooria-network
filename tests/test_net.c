@@ -40,7 +40,7 @@ static int test_tcp_ipv4_ipv6_udp(void) {
   CHECK(pn_tcp_listen("127.0.0.1", 0, 8, PN_FAMILY_IPV4, false, &srv, &err) == PN_OK);
   pn_addr_t la;
   CHECK(pn_sock_local_addr(&srv, &la, &err) == PN_OK);
-  CHECK(pn_tcp_connect("127.0.0.1", la.port, PN_FAMILY_IPV4, 1000, NULL, &cli, NULL, NULL, NULL, &err) == PN_OK);
+  CHECK(pn_tcp_connect("127.0.0.1", la.pooriat, PN_FAMILY_IPV4, 1000, NULL, &cli, NULL, NULL, NULL, &err) == PN_OK);
   CHECK(pn_tcp_accept(&srv, 1000, NULL, &acc, NULL, &err) == PN_OK);
   CHECK(pn_sock_set_nodelay(&cli, true, &err) == PN_OK);
   size_t sent = 0, got = 0;
@@ -52,7 +52,7 @@ static int test_tcp_ipv4_ipv6_udp(void) {
   /* IPv6 loopback (skip gracefully if host lacks IPv6 loopback) */
   if (pn_tcp_listen("::1", 0, 8, PN_FAMILY_IPV6, false, &srv, &err) == PN_OK) {
     CHECK(pn_sock_local_addr(&srv, &la, &err) == PN_OK);
-    CHECK(pn_tcp_connect("::1", la.port, PN_FAMILY_IPV6, 1000, NULL, &cli, NULL, NULL, NULL, &err) == PN_OK);
+    CHECK(pn_tcp_connect("::1", la.pooriat, PN_FAMILY_IPV6, 1000, NULL, &cli, NULL, NULL, NULL, &err) == PN_OK);
     CHECK(pn_tcp_accept(&srv, 1000, NULL, &acc, NULL, &err) == PN_OK);
     CHECK(pn_tcp_send_all(&cli, (const uint8_t *)"ping6", 5, 1000, NULL, &sent, &err) == PN_OK);
     CHECK(pn_tcp_recv_exact(&acc, buf, 5, 1000, NULL, &err) == PN_OK && memcmp(buf, "ping6", 5) == 0);
@@ -141,7 +141,7 @@ static int test_tls_real_openssl(const char *ca, const char *cert, const char *k
   CHECK(pn_tls_ctx_create(&ccfg, &cctx, &err) == PN_OK);
 
   pn_sock_t cli = PN_INVALID_SOCK;
-  CHECK(pn_tcp_connect("127.0.0.1", la.port, PN_FAMILY_IPV4, 2000, NULL, &cli, NULL, NULL, NULL, &err) == PN_OK);
+  CHECK(pn_tcp_connect("127.0.0.1", la.pooriat, PN_FAMILY_IPV4, 2000, NULL, &cli, NULL, NULL, NULL, &err) == PN_OK);
   pn_tls_conn_t *tc = NULL;
   uint64_t hs_us = 0;
   CHECK(pn_tls_connect(cctx, cli.fd, "localhost", 3000, NULL, &tc, &hs_us, &err) == PN_OK);
@@ -159,7 +159,7 @@ static int test_tls_real_openssl(const char *ca, const char *cert, const char *k
   /* 2) Negative test: wrong hostname MUST fail certificate verification */
   arg.ok = 0;
   pthread_create(&th, NULL, tls_echo_srv, &arg);
-  CHECK(pn_tcp_connect("127.0.0.1", la.port, PN_FAMILY_IPV4, 2000, NULL, &cli, NULL, NULL, NULL, &err) == PN_OK);
+  CHECK(pn_tcp_connect("127.0.0.1", la.pooriat, PN_FAMILY_IPV4, 2000, NULL, &cli, NULL, NULL, NULL, &err) == PN_OK);
   CHECK(pn_tls_connect(cctx, cli.fd, "wrong.example.invalid", 3000, NULL, &tc, NULL, &err) == PN_ERR_TLS_VERIFY);
   pn_sock_close(&cli);
   pthread_join(th, NULL);

@@ -619,9 +619,9 @@ pn_status_t pn_http_do(const pn_http_client_opts_t *opts, const pn_http_req_t *r
       if (strstr(loc, "://")) {
         pn_strlcpy(cur_url, loc, sizeof(cur_url));
       } else if (loc[0] == '/') {
-        snprintf(cur_url, sizeof(cur_url), "%s://%s:%u%s", u.scheme, u.host, (unsigned)u.port, loc);
+        snprintf(cur_url, sizeof(cur_url), "%s://%s:%u%s", u.scheme, u.host, (unsigned)u.pooriat, loc);
       } else {
-        snprintf(cur_url, sizeof(cur_url), "%s://%s:%u/%s", u.scheme, u.host, (unsigned)u.port, loc);
+        snprintf(cur_url, sizeof(cur_url), "%s://%s:%u/%s", u.scheme, u.host, (unsigned)u.pooriat, loc);
       }
       cur.url = cur_url;
       if (resp->status == 303) {
@@ -1025,7 +1025,7 @@ pn_status_t pn_http_server_create(const pn_http_server_cfg_t *cfg,
     }
   }
 
-  st = pn_tcp_listen(s->cfg.host, s->cfg.port, s->cfg.backlog, s->cfg.family, s->cfg.dual_stack,
+  st = pn_tcp_listen(s->cfg.host, s->cfg.pooriat, s->cfg.backlog, s->cfg.family, s->cfg.dual_stack,
                      &s->listen_sock, err);
   if (st != PN_OK) {
     pn_tls_ctx_free(s->tls_ctx);
@@ -1035,7 +1035,7 @@ pn_status_t pn_http_server_create(const pn_http_server_cfg_t *cfg,
     return st;
   }
   pn_addr_t la;
-  if (pn_sock_local_addr(&s->listen_sock, &la, NULL) == PN_OK) s->bound_port = la.port;
+  if (pn_sock_local_addr(&s->listen_sock, &la, NULL) == PN_OK) s->bound_port = la.pooriat;
   *out = s;
   return PN_OK;
 }

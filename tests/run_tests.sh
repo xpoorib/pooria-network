@@ -47,10 +47,10 @@ echo "==> Running examples smoke checks..."
 POR_BIN="${POR:-por}"
 if command -v "$POR_BIN" >/dev/null 2>&1 || [ -x "$POR_BIN" ]; then
   echo "==> Running POORIA 0.1.0 module suite with $POR_BIN..."
-  "$POR_BIN" run "$ROOT/tests/test_por_suite.por"
-  "$POR_BIN" run "$ROOT/examples/pooria/http_demo.por"
-  "$POR_BIN" run "$ROOT/examples/pooria/rpc_demo.por"
-  "$POR_BIN" run "$ROOT/examples/pooria/integrations_demo.por"
+  "$POR_BIN" run "$ROOT/tests/test_por_suite.pooria"
+  "$POR_BIN" run "$ROOT/examples/pooria/http_demo.pooria"
+  "$POR_BIN" run "$ROOT/examples/pooria/rpc_demo.pooria"
+  "$POR_BIN" run "$ROOT/examples/pooria/integrations_demo.pooria"
 else
   echo "SKIP: POORIA compiler '$POR_BIN' not found (set POR=/path/to/por)"
 fi

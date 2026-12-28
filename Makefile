@@ -146,9 +146,9 @@ test: all tests
 check-por:
 	@if command -v $(POR) >/dev/null 2>&1 || [ -x "$(POR)" ]; then \
 	  echo "Checking POORIA modules with $(POR)..."; \
-	  $(POR) run $(TEST_DIR)/test_por_suite.por; \
-	  $(POR) run examples/pooria/rpc_demo.por; \
-	  $(POR) run examples/pooria/integrations_demo.por; \
+	  $(POR) run $(TEST_DIR)/test_por_suite.pooria; \
+	  $(POR) run examples/pooria/rpc_demo.pooria; \
+	  $(POR) run examples/pooria/integrations_demo.pooria; \
 	else \
 	  echo "SKIP: POORIA compiler '$(POR)' not found (set POR=/path/to/por)"; \
 	fi

@@ -54,7 +54,7 @@ int main(int argc, char **argv) {
       printf("%s{\"family\":\"%s\",\"ip\":\"%s\",\"port\":%u}",
              i ? "," : "",
              res.addrs[i].family == AF_INET6 ? "ipv6" : "ipv4",
-             res.addrs[i].ip, (unsigned)res.addrs[i].port);
+             res.addrs[i].ip, (unsigned)res.addrs[i].pooriat);
     }
     printf("]}\n");
     pn_dns_result_free(&res);

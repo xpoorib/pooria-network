@@ -36,7 +36,7 @@ static int test_http_and_https(const char *ca, const char *cert, const char *key
   /* URL validation & CRLF injection protection */
   pn_url_t u;
   CHECK(pn_url_parse("https://[::1]:8443/api/v1?x=1", &u, &err) == PN_OK);
-  CHECK(u.is_tls && u.port == 8443 && strcmp(u.host, "::1") == 0 && strcmp(u.query, "x=1") == 0);
+  CHECK(u.is_tls && u.pooriat == 8443 && strcmp(u.host, "::1") == 0 && strcmp(u.query, "x=1") == 0);
   CHECK(pn_url_parse("ftp://example.com/a", &u, &err) == PN_ERR_UNSUPPORTED);
   CHECK(pn_url_parse("http://localhost/\r\nInjected: 1", &u, &err) == PN_ERR_PROTOCOL);
 
@@ -147,7 +147,7 @@ static int test_websocket(void) {
   pthread_create(&th, NULL, ws_echo_thread, &srv);
 
   char url[128];
-  snprintf(url, sizeof(url), "ws://127.0.0.1:%u/chat", la.port);
+  snprintf(url, sizeof(url), "ws://127.0.0.1:%u/chat", la.pooriat);
   pn_ws_conn_t *ws = NULL;
   CHECK(pn_ws_connect(url, NULL, &ws, &err) == PN_OK);
   CHECK(pn_ws_send_text(ws, "hello-ws", 8, 2000, &err) == PN_OK);
@@ -208,7 +208,7 @@ static int test_rpc(void) {
   pn_json_object_set(params, "b", pn_json_int(25));
   pn_json_t *res = NULL;
   int rcode = 0;
-  CHECK(pn_rpc_call_tcp("127.0.0.1", la.port, "add", params, 2000, &res, &rcode, &err) == PN_OK);
+  CHECK(pn_rpc_call_tcp("127.0.0.1", la.pooriat, "add", params, 2000, &res, &rcode, &err) == PN_OK);
   CHECK(res && res->type == PN_JSON_INT && res->as.i == 42);
   pn_json_free(res);
   pn_json_free(params);
@@ -229,7 +229,7 @@ static int test_discovery_and_multiplayer(void) {
   memset(&rec, 0, sizeof(rec));
   pn_strlcpy(rec.service_type, "_pooria-game._udp", sizeof(rec.service_type));
   pn_strlcpy(rec.instance_name, "LocalArena", sizeof(rec.instance_name));
-  rec.port = 48000;
+  rec.pooriat = 48000;
   rec.ttl_ms = 5000;
 
   CHECK(pn_discovery_announce(&s1, &a2, &rec, &err) == PN_OK);
@@ -238,7 +238,7 @@ static int test_discovery_and_multiplayer(void) {
   CHECK(pn_discovery_listen_once(&s2, 1000, &cache, NULL, &err) == PN_OK);
   pn_service_record_t found[4];
   CHECK(pn_discovery_cache_find(&cache, "_pooria-game._udp", found, 4) == 1);
-  CHECK(found[0].port == 48000);
+  CHECK(found[0].pooriat == 48000);
   pn_sock_close(&s1); pn_sock_close(&s2);
 
   /* Multiplayer wrap-around sequence + link tracker + room */
@@ -302,7 +302,7 @@ static int test_filetransfer(void) {
   pthread_create(&th, NULL, ft_recv_thread, &fa);
 
   pn_sock_t cli = PN_INVALID_SOCK;
-  CHECK(pn_tcp_connect("127.0.0.1", la.port, PN_FAMILY_IPV4, 2000, NULL, &cli, NULL, NULL, NULL, &err) == PN_OK);
+  CHECK(pn_tcp_connect("127.0.0.1", la.pooriat, PN_FAMILY_IPV4, 2000, NULL, &cli, NULL, NULL, NULL, &err) == PN_OK);
   pn_ft_result_t sres;
   CHECK(pn_ft_send_file(cli.fd, NULL, src, "received.bin", 4 * 1024 * 1024, 0,
                         3000, NULL, NULL, NULL, &sres, &err) == PN_OK);

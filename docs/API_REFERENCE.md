@@ -26,15 +26,15 @@ Include the umbrella header `#include "pooria_net.h"` or individual module heade
 
 ## POORIA 0.1.0 Modules (`lib/`)
 
-- `lib/NetCore.por` — `version`, `is_allowed_scheme`, `has_crlf`, `is_safe_filename`, `backoff_delay_ms`, `frame_encode`, `tcp_send_text`.
-- `lib/NetHTTP.por` — `request`, `get_json`, `post_json`, `is_retryable_status`, `parse_sse`.
-- `lib/NetRPC.por` — `build_request`, `build_notification`, `build_result`, `build_error`, `parse_response`.
-- `lib/NetDiscovery.por` — `encode_announce`, `encode_query`, `parse_beacon`.
-- `lib/NetGame.por` — `seq_greater`, `new_room`, `join_room`, `player_count`.
-- `lib/NetWeb.por` — `default_security_headers`, `json_response`, `sse_chunk`, `match_route`.
-- `lib/NetMobile.por` — `retry_policy`, `next_retry_ms`, `queue_item`.
-- `lib/NetAI.por` — `extract_sse_tokens`, `tool_call_rpc`.
-- `lib/NetRobotics.por` — `encode_telemetry`, `watchdog_expired`, `robot_beacon`.
+- `lib/NetCore.pooria` — `version`, `is_allowed_scheme`, `has_crlf`, `is_safe_filename`, `backoff_delay_ms`, `frame_encode`, `tcp_send_text`.
+- `lib/NetHTTP.pooria` — `request`, `get_json`, `post_json`, `is_retryable_status`, `parse_sse`.
+- `lib/NetRPC.pooria` — `build_request`, `build_notification`, `build_result`, `build_error`, `parse_response`.
+- `lib/NetDiscovery.pooria` — `encode_announce`, `encode_query`, `parse_beacon`.
+- `lib/NetGame.pooria` — `seq_greater`, `new_room`, `join_room`, `player_count`.
+- `lib/NetWeb.pooria` — `default_security_headers`, `json_response`, `sse_chunk`, `match_route`.
+- `lib/NetMobile.pooria` — `retry_policy`, `next_retry_ms`, `queue_item`.
+- `lib/NetAI.pooria` — `extract_sse_tokens`, `tool_call_rpc`.
+- `lib/NetRobotics.pooria` — `encode_telemetry`, `watchdog_expired`, `robot_beacon`.
 
 ## CLI (`build/poorianet`)
 

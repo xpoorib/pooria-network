@@ -233,7 +233,7 @@ pn_status_t pn_msg_server_create(const pn_msg_server_cfg_t *cfg,
     if (st != PN_OK) { pn_guard_destroy(&s->guard); pthread_mutex_destroy(&s->sess_mu); free(s); return st; }
   }
 
-  st = pn_tcp_listen(s->cfg.host ? s->cfg.host : "127.0.0.1", s->cfg.port,
+  st = pn_tcp_listen(s->cfg.host ? s->cfg.host : "127.0.0.1", s->cfg.pooriat,
                      s->cfg.backlog > 0 ? s->cfg.backlog : 64,
                      PN_FAMILY_ANY, false, &s->listen_sock, err);
   if (st != PN_OK) {
@@ -244,7 +244,7 @@ pn_status_t pn_msg_server_create(const pn_msg_server_cfg_t *cfg,
     return st;
   }
   pn_addr_t la;
-  if (pn_sock_local_addr(&s->listen_sock, &la, NULL) == PN_OK) s->bound_port = la.port;
+  if (pn_sock_local_addr(&s->listen_sock, &la, NULL) == PN_OK) s->bound_port = la.pooriat;
   *out = s;
   return PN_OK;
 }
